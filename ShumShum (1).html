@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- προστέθηκε -->
+<title>Shum Shum Λουκουμάς</title>
+
+<style>
+  /* 1️⃣ Animated gradient background */
+  body {
+    font-family: "Comic Sans MS", sans-serif;
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(-45deg, deeppink, orange, violet, pink);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Containers */
+  .container {
+    background-color: darksalmon;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    padding: 30px;
+    display: inline-block;
+    margin: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: white;
+    margin: 0 0 10px;
+  }
+
+  input {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  /* 2️⃣ Κουμπί που χορεύει */
+  button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: lightpink;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.2) rotate(-5deg);
+    background-color: hotpink;
+  }
+
+  #message {
+    margin-top: 30px;
+    font-size: 20px;
+    color: darkred;
+    font-weight: bold;
+  }
+
+  #birthday {
+    margin-top: 10px;
+    font-size: 22px;
+    color: darkred;
+  }
+
+  /* 3️⃣ Καρδούλες που ανεβαίνουν */
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    color: red;
+    animation: rise 4s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes rise {
+    0% { transform: translateY(100%); opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-150%); opacity: 0; }
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContainer">
+  <h1>Μικρή Έκπληξη</h1>
+  <p>Γράψε το όνομά σου στα αγγλικά, λουκουμά μου 💕</p>
+
+  <input type="text" id="nameInput" placeholder="π.χ. Ediola" autofocus />
+  <br />
+  <button type="button" onclick="showMessage()">Δες το μήνυμα Shum Shum</button>
+
+  <div id="message"></div>
+  <div id="birthday"></div>
+</div>
+
+<script>
+const messages = [
+  "Σε αγαπάω βλαμενάκο μου",
+  "Τε ντούα σουμ σουμ τζουμ τε εμπλ",
+  "Γιε Ε μπούκουρ",
+  "Λουκουμάς εσύ λουκουμάς και εγώ, έλα να φτιάξουμε λουκουμαδάκια",
+  "Χρόνια πολλά κοριτσάκι μου, σε λατρεύω πολύ"
+];
+
+function showMessage() {
+  const name = document.getElementById("nameInput").value.trim();
+  if (name === "") {
+    document.getElementById("message").textContent = "Γράψε όνομα βλαμενάκο 💬";
+    document.getElementById("birthday").textContent = "";
+    return;
+  }
+  const randomIndex = Math.floor(Math.random() * messages.length);
+  const randomMessage = messages[randomIndex];
+  document.getElementById("message").textContent = randomMessage + " — " + name;
+  document.getElementById("birthday").textContent = "Χρόνια πολλά ψυχούλα μου 🎂";
+}
+
+/* Καρδούλες που ανεβαίνουν συνεχώς */
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * 90 + '%';
+  heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+  heart.textContent = '❤️';
+  document.getElementById('mainContainer').appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+
+setInterval(createHeart, 500);
+</script>
+</body>
+</html>
